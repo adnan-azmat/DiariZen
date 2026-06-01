@@ -481,6 +481,9 @@ class Trainer:
                             self.lr_one_cycle_scheduler_big.step() 
 
                 self.state.steps_trained += 1
+                if self.max_steps > 0 and self.state.steps_trained >= max_steps:
+                    logger.info(f"Reached `max_steps`={max_steps}, ending the epoch early.")
+                    break
             self.state.epochs_trained += 1
             self.training_epoch_end(training_epoch_output)
 
